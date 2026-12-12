@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulsi Restaurant</title>
+<meta name="claude:search" content="An animated website for Tulsi Restaurant, an all-vegetarian family restaurant on Golden City Road, Mota Varachha, Surat. Visitors browse the full searchable menu of Punjabi, Chinese, dosa, pav bhaji, tandoor and sizzler dishes with prices in English and Gujarati shown as picture cards, spicy or cheesy filters, add dishes to a plate that totals the bill, spin a surprise-dish picker, and see opening hours and directions. Bold brand red with spinning food photography, falling tulsi leaves and scroll animations, like a modern restaurant landing page.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Hind+Vadodara:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#c62a1f;--red2:#9e1c14;--yel:#f6c92b;--leaf:#5ba53b;--bg:light-dark(#ffffff,#130d0b);--bg2:light-dark(#fbf3ea,#1d1411);--ink:light-dark(#1f1715,#f5ece6);--mute:light-dark(#6e5f58,#b8a69c);--line:light-dark(#ecdcd0,#3a2a24);--card:light-dark(#ffffff,#211815);--night:#1a110e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Outfit,sans-serif;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px)}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;animation:lgo .5s 1.4s forwards}
+#loader div{width:150px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 0 #fff6;animation:pulse 1.4s infinite}
+#loader img{width:120px;animation:pop .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lgo{to{opacity:0;visibility:hidden}}@keyframes pulse{70%{box-shadow:0 0 0 40px #fff0}100%{box-shadow:0 0 0 0 #fff0}}@keyframes pop{from{transform:scale(.2) rotate(-90deg)}}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--yel);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:14px 0;color:#fff}
+nav.solid{background:color-mix(in srgb,var(--red) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 6px 30px #0003;padding:8px 0}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand span{background:#fff;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;transition:transform .6s}
+.brand:hover span{transform:rotate(360deg)}.brand img{width:40px}
+.brand b{font:400 22px "Archivo Black",sans-serif;letter-spacing:.5px}
+.brand small{font:400 15px "Bebas Neue",sans-serif;letter-spacing:3px;opacity:.85;margin-left:4px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;position:relative;padding:6px 0}
+nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--yel);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.call{background:var(--yel);color:#2a1a10}
+#burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+@media(max-width:860px){nav ul{position:fixed;inset:64px 12px auto 12px;flex-direction:column;gap:0;background:var(--red2);border-radius:18px;padding:10px;transform:translateY(-20px);opacity:0;pointer-events:none;transition:.3s}nav ul.open{transform:none;opacity:1;pointer-events:auto}nav ul a{display:block;padding:14px 16px}#burger{display:block}.call span,.brand small{display:none}.call{padding:0 16px}}
+</style>
+<div id="loader"><div><img src="logo.webp" alt=""></div></div>
+<div id="bar"></div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><span><img src="logo.webp" alt="Tulsi logo"></span><b>Tulsi</b><small>Restaurant</small></a>
+  <ul id="links"><li><a href="#kitchens">Kitchens</a></li><li><a href="#specials">Specials</a></li><li><a href="#menu">Menu</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn call" href="tel:+919409042269" aria-label="Call Tulsi Restaurant"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>94090 42269</span></a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:max(100svh,680px);background:radial-gradient(circle at 72% 50%,#e2412f 0,var(--red) 38%,var(--red2) 100%);color:#fff;overflow:hidden;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(56px,10vw,128px);line-height:.9;letter-spacing:-1px}
+.hero h1 em{display:block;font:400 clamp(28px,4.4vw,56px)/1 "Bebas Neue",sans-serif;letter-spacing:.32em;font-style:normal;margin-top:10px;color:#ffe9a8}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes up{to{transform:none}}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:33em;margin:26px 0 30px;color:#ffe6e1;opacity:0;animation:fade 1s 2.2s forwards}
+@keyframes fade{to{opacity:1}}
+.cta{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade 1s 2.4s forwards}
+.cta .a{background:#fff;color:var(--red);box-shadow:0 12px 30px #0003}.cta .b{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff9}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;opacity:0;animation:fade 1s 2.6s forwards}
+.chip{display:flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:8px 16px;font-size:15px;backdrop-filter:blur(6px)}
+.dot{width:9px;height:9px;border-radius:50%;background:#7dff6b;box-shadow:0 0 0 0 #7dff6b;animation:blink 1.6s infinite}.dot.off{background:#ffb4a8;animation:none}
+@keyframes blink{70%{box-shadow:0 0 0 9px #7dff6b00}}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:640px;margin-left:auto}
+.ring{position:absolute;inset:4%;border-radius:50%;border:2px dashed #ffffff40;animation:spin 60s linear infinite}
+.ring.r2{inset:16%;border:1px solid #ffffff22;animation-duration:40s;animation-direction:reverse}
+.bowl{position:absolute;inset:17%;animation:spin 38s linear infinite;filter:drop-shadow(0 40px 50px #0006)}
+.bowl img{width:100%;height:100%;object-fit:contain;opacity:0;animation:land 1.4s 1.5s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes land{from{opacity:0;transform:scale(.4) rotate(-120deg)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl{position:absolute;width:var(--w);left:var(--x);top:var(--y);filter:drop-shadow(0 18px 24px #0005);opacity:0;animation:pin .9s var(--d) cubic-bezier(.3,1.5,.5,1) forwards}
+.fl img{animation:bob 5s ease-in-out infinite;animation-delay:var(--b)}
+@keyframes pin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-16px) rotate(4deg)}}
+.tag{position:absolute;background:#fff;color:var(--ink);color:#1f1715;border-radius:14px;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:0 10px 30px #0004;white-space:nowrap;opacity:0;animation:pin .8s var(--d) forwards}
+.tag b{color:var(--red);font:400 20px "Bebas Neue",sans-serif;margin-left:6px}
+.steam{position:absolute;left:50%;top:14%;width:120px;height:160px;transform:translateX(-50%);pointer-events:none}
+.steam i{position:absolute;bottom:0;width:26px;height:70px;border-radius:50%;background:#fff;filter:blur(12px);opacity:0;animation:steam 4s infinite;left:var(--l);animation-delay:var(--s)}
+@keyframes steam{0%{opacity:0;transform:translateY(20px) scale(.6)}30%{opacity:.45}100%{opacity:0;transform:translateY(-120px) scale(1.6)}}
+#leaves{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.leaf{position:absolute;top:-60px;width:var(--s);animation:fall var(--t) linear infinite;animation-delay:var(--d);opacity:.85}
+.leaf svg{animation:sway 3s ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate(var(--dx),calc(100vh + 900px)) rotate(var(--r))}}@keyframes sway{to{transform:rotate(50deg) translateX(20px)}}
+.scrolldown{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;width:28px;height:46px;border:2px solid #fff9;border-radius:20px}
+.scrolldown::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:#fff;animation:sd 1.8s infinite}
+@keyframes sd{to{transform:translateY(16px);opacity:0}}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:70px;z-index:2}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:440px;margin:10px auto 0}.hero{padding-top:100px}.scrolldown{display:none}}
+</style>
+<header class="hero" id="top">
+  <div id="leaves"></div>
+  <div class="wrap">
+    <div>
+      <h1 aria-label="Tulsi Restaurant"><span class="w"><span style="--d:1.6s">Tulsi</span></span><em><span class="w"><span style="--d:1.9s">Restaurant</span></span></em></h1>
+      <p class="lede">Punjabi curries, smoky tandoor, crisp dosas, buttery pav bhaji and sizzling Indo-Chinese — an all-vegetarian family kitchen on Golden City Road, Mota Varachha, Surat.</p>
+      <div class="cta"><a class="btn a" href="#menu">Explore the menu <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b" href="#visit">Find us</a></div>
+      <div class="chips"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="#f6c92b"><path d="m12 2 3 7 7 .6-5.3 4.7L18.2 22 12 18l-6.2 4 1.5-7.7L2 9.6 9 9z"/></svg>4.2 on Google · 196 reviews</span><span class="chip"><i class="dot" id="hdot"></i><span id="hopen">Open daily 5:30 – 11:30 PM</span></span></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="bowl" data-depth="10"><img src="food/f19.webp" alt="Kaju curry in a copper bowl"></div>
+      <div class="steam"><i style="--l:20px;--s:0s"></i><i style="--l:50px;--s:1.3s"></i><i style="--l:80px;--s:2.6s"></i></div>
+      <div class="fl" data-depth="30" style="--w:40%;--x:-6%;--y:58%;--d:2.1s;--b:0s"><img src="food/f39.webp" alt="Masala dosa"></div>
+      <div class="fl" data-depth="40" style="--w:33%;--x:70%;--y:62%;--d:2.3s;--b:1.2s"><img src="food/f47.webp" alt="Pav bhaji"></div>
+      <div class="fl" data-depth="25" style="--w:32%;--x:72%;--y:2%;--d:2.5s;--b:2.4s"><img src="food/f15.webp" alt="Hara bhara kabab"></div>
+      <div class="fl" data-depth="35" style="--w:28%;--x:-2%;--y:4%;--d:2.7s;--b:.6s"><img src="food/f31.webp" alt="Garlic naan"></div>
+      <span class="tag" style="left:2%;top:44%;--d:3s">Kaju Curry<b>₹220</b></span>
+      <span class="tag" style="right:0;top:42%;--d:3.2s">Pav Bhaji<b>₹100</b></span>
+    </div>
+  </div>
+  <a class="scrolldown" href="#kitchens" aria-label="Scroll down"></a>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="var(--bg)" d="M0 40c240 40 480 40 720 10s480-40 720 0v20H0z"/></svg>
+</header>
+
+<style>
+.marq{background:var(--yel);color:#2a1a10;overflow:hidden;padding:16px 0;transform:rotate(-1.5deg);margin:40px -10px 0;box-shadow:0 10px 30px #0001}
+.marq div{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marq span{font:400 clamp(26px,3.4vw,40px)/1 "Bebas Neue",sans-serif;letter-spacing:2px;padding:0 26px;display:flex;align-items:center;gap:52px;white-space:nowrap}
+.marq span::after{content:"";width:14px;height:14px;background:var(--red);border-radius:50% 0;transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.sec{padding:clamp(70px,10vw,120px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:44px}
+.head p{max-width:30em;color:var(--mute);margin:0;font-size:17px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.kc{position:relative;background:var(--bg2);border-radius:28px;padding:26px 26px 0;overflow:hidden;cursor:pointer;border:0;text-align:left;color:var(--ink);font:inherit;min-height:330px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,background .4s,color .4s,opacity .9s;transform-style:preserve-3d}
+.kc:hover{box-shadow:0 30px 60px -20px #c62a1f55;background:var(--red);color:#fff}
+.kc h3{font-size:28px;margin-bottom:6px}.kc p{margin:0;color:inherit;opacity:.75;font-size:15px}
+.kc .n{position:absolute;right:22px;top:22px;font:400 18px "Bebas Neue",sans-serif;letter-spacing:1px;background:var(--card);color:var(--red);border-radius:99px;padding:4px 12px}
+.kc img{margin:auto -10px -30px auto;width:82%;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 20px 20px #0003)}
+.kc:hover img{transform:scale(1.12) rotate(-8deg) translateY(-14px)}
+@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kit{grid-template-columns:minmax(0,1fr);gap:14px}.kc{min-height:170px;padding:22px 46% 22px 22px}.kc img{position:absolute;right:-6%;bottom:-14%;width:52%;margin:0}.kc .n{position:static;align-self:flex-start;margin-top:12px;order:3}}
+</style>
+<section class="sec" id="kitchens"><div class="wrap">
+  <div class="head rv"><h2>Six kitchens,<br>one table</h2><p>From the tandoor to the wok, every craving under one roof. Tap a kitchen to jump straight to its dishes.</p></div>
+  <div class="kit" id="kit"></div>
+</div></section>
+
+<style>
+.spec{background:var(--night);color:#f8eee8;position:relative;overflow:hidden}
+.spec::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-200px;background:radial-gradient(circle,#c62a1f55,transparent 65%);border-radius:50%}
+.spec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;position:relative}
+.spec h2 small{display:block;font:500 17px Outfit,sans-serif;color:var(--yel);margin-bottom:12px}
+.spec .sub{color:#c9b4a9;max-width:30em;margin:18px 0 30px}
+.sl{list-style:none;margin:0;padding:0}
+.sl li{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff1a;transition:padding .35s,color .3s}
+.sl li:hover{padding-left:14px;color:var(--yel)}
+.sl li i{width:42px;height:42px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center}
+.sl li div{flex:1}.sl li b{display:block;font-size:19px;font-weight:600}.sl li small{color:#a8958b;font-size:14px}
+.sl li span{font:400 32px "Bebas Neue",sans-serif;color:var(--yel)}
+.plate{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:auto}
+.plate .p1{position:absolute;inset:0;animation:spin 50s linear infinite reverse}
+.plate .p1 img{width:100%}
+.plate .glow{position:absolute;inset:12%;border-radius:50%;box-shadow:0 0 120px 30px #f6c92b22}
+.plate .p2{position:absolute;width:62%;right:-8%;bottom:-6%;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px #000a)}
+.plate .badge{position:absolute;left:0;top:6%;width:120px;height:120px;border-radius:50%;background:var(--yel);color:#2a1a10;display:grid;place-items:center;text-align:center;font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:1px;animation:spin 14s linear infinite}
+.plate .badge b{font-size:38px;display:block}
+.sizz{position:absolute;right:16%;bottom:24%;width:100px;height:120px;pointer-events:none}
+.sizz i{position:absolute;bottom:0;width:22px;height:60px;border-radius:50%;background:#fff;filter:blur(10px);opacity:0;animation:steam 3s infinite;left:var(--l);animation-delay:var(--s)}
+@media(max-width:860px){.spec .wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:400px}}
+</style>
+<section class="sec spec" id="specials"><div class="wrap">
+  <div class="rv">
+    <h2><small>The house signatures</small>Dishes that carry<br>the Tulsi name</h2>
+    <p class="sub">Each section of our menu ends with a chef's special. These are the plates regulars come back for — plus our sizzlers, served smoking hot at the table.</p>
+    <ul class="sl" id="sl"></ul>
+  </div>
+  <div class="plate rv" style="--d:.2s">
+    <div class="glow"></div>
+    <div class="p1"><img src="food/f23.webp" alt="Mixed veg sabji"></div>
+    <img class="p2" src="food/f11.webp" alt="Paneer shashlik sizzler">
+    <div class="sizz"><i style="--l:10px;--s:0s"></i><i style="--l:40px;--s:1s"></i><i style="--l:70px;--s:2s"></i></div>
+    <div class="badge"><div>Sizzlers<b>₹380+</b></div></div>
+  </div>
+</div></section>
+
+<style>
+.stats{background:var(--red);color:#fff;padding:54px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.stats b{display:block;font:400 clamp(48px,7vw,84px)/1 "Bebas Neue",sans-serif}
+.stats span{opacity:.85}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
+</style>
+<section class="stats"><div class="wrap" id="stats"></div></section>
+
+<style>
+#menu .head{margin-bottom:26px}
+.tools{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:12px 0;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.fx button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px}
+.tabs button:hover,.fx button:hover{border-color:var(--red)}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 20px -6px #c62a1f88}
+.tabs button{min-height:52px;text-align:left}.tabs button span{display:flex;flex-direction:column;line-height:1.1}.tabs small{font:500 13px 'Hind Vadodara',sans-serif;opacity:.8}
+.kb .kg{display:block;font:600 clamp(22px,3vw,30px)/1.3 'Hind Vadodara',sans-serif;color:#ffe9a8;margin-top:6px}
+#tray li small{display:block;font:500 14px 'Hind Vadodara',sans-serif;color:#d9c3b7}
+#sx .sxg{font:600 22px 'Hind Vadodara',sans-serif;color:var(--red);margin-top:-4px}
+.tabs img{width:26px;height:26px;object-fit:contain;transition:transform .4s}.tabs button:hover img,.tabs button[aria-pressed=true] img{transform:rotate(-15deg) scale(1.2)}
+.kb{position:relative;border-radius:30px;background:radial-gradient(circle at 80% 50%,#e2412f,var(--red) 45%,var(--red2));color:#fff;padding:clamp(24px,4vw,40px);min-height:250px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;margin-bottom:20px}
+.kb .wm{position:absolute;left:-10px;bottom:-34px;font:400 clamp(90px,16vw,200px)/1 "Archivo Black",sans-serif;color:#ffffff10;white-space:nowrap;pointer-events:none;animation:wm 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes wm{from{transform:translateX(-80px);opacity:0}}
+.kb h3{font-size:clamp(34px,5vw,52px);position:relative;animation:kin .7s cubic-bezier(.2,.8,.2,1) both}
+.kb p{margin:8px 0 18px;max-width:26em;color:#ffe2dc;position:relative;animation:kin .7s .08s cubic-bezier(.2,.8,.2,1) both}
+.kb .ks{display:flex;flex-wrap:wrap;gap:10px;position:relative;animation:kin .7s .16s cubic-bezier(.2,.8,.2,1) both;max-width:60%}
+.kb .ks span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:14px;padding:6px 14px;font-size:14px}
+.kb .ks b{font:400 24px "Bebas Neue",sans-serif;margin-right:4px;color:var(--yel)}
+@keyframes kin{from{opacity:0;transform:translateY(24px)}}
+.kb .ki{position:absolute;right:clamp(-40px,-2vw,0px);top:50%;width:clamp(170px,32vw,330px);translate:0 -50%;filter:drop-shadow(0 30px 30px #0006);animation:kimg 1s cubic-bezier(.2,1.1,.3,1) both}
+.kb .ki img{animation:spin 40s linear infinite}
+@keyframes kimg{from{opacity:0;transform:translateX(120px) rotate(120deg) scale(.6)}}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px}
+.fx button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fx .sur{background:var(--yel);border-color:var(--yel);color:#2a1a10;margin-left:auto}
+.fx .sur svg{transition:transform .6s}.fx .sur:hover svg{transform:rotate(360deg)}
+.fx select{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Outfit,sans-serif;padding:0 14px}
+.srch{position:relative;margin-top:10px;max-width:420px;display:block}
+.srch input{width:100%;min-height:46px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Outfit,sans-serif;padding:0 18px 0 46px}
+.srch svg{position:absolute;left:16px;top:13px;color:var(--mute)}
+.grid{display:block}
+@keyframes cin{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.ms{margin-bottom:50px}
+.msh{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.msh i{width:80px;height:80px;flex:none;border-radius:50%;background:var(--bg2);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
+.msh i img{width:86%;height:86%;object-fit:contain;animation:spin 30s linear infinite}
+.msh h3{font-size:clamp(24px,3vw,32px)}
+.msh .g{display:block;font:600 19px/1.3 "Hind Vadodara",sans-serif;color:var(--red);margin-top:4px}
+.msh .ln{flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.msh .ct{font:400 22px "Bebas Neue",sans-serif;color:var(--mute);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.dc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 0;display:flex;flex-direction:column;animation:cin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transition:transform .35s,box-shadow .35s,border-color .35s}
+.dc::before{content:"";position:absolute;right:-56px;bottom:-56px;width:160px;height:160px;border-radius:50%;background:var(--bg2);transition:transform .6s,background .4s}
+.dc:hover{transform:translateY(-6px);box-shadow:0 26px 40px -22px #c62a1f99;border-color:#c62a1f66}
+.dc:hover::before{transform:scale(1.35);background:#c62a1f1c}
+.dc .tg{display:flex;align-items:center;gap:6px;min-height:22px;padding-right:50px;flex-wrap:wrap}
+.dc .tg .bd{margin:0}
+.dc .en{font-weight:600;font-size:17px;line-height:1.3;margin-top:10px;position:relative}
+.dc .gu{font:600 18px/1.45 "Hind Vadodara",sans-serif;color:var(--red);margin-top:3px;position:relative}
+.dc .bt{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding-top:8px;position:relative}
+.dc .pr{font:400 36px/1 "Bebas Neue",sans-serif;padding-bottom:14px}
+.dc .pr small{font-size:22px;color:var(--red);margin-right:2px}
+.dc .pic{width:104px;height:104px;object-fit:contain;margin:0 -20px -18px 0;filter:drop-shadow(0 10px 12px #0003);transform:rotate(var(--r,0deg));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dc:hover .pic{transform:rotate(calc(var(--r,0deg) - 40deg)) scale(1.15)}
+.dc .add{position:absolute;right:12px;top:12px;z-index:2}
+.dc.sp{grid-column:span 2;background:linear-gradient(135deg,#3a1f17,#1a110e 70%);color:#f8eee8;border-color:#4a2d24;padding:22px 22px 0}
+.dc.sp::before{background:#c62a1f55;width:260px;height:260px;right:-80px;bottom:-90px}
+.dc.sp .en{font:400 clamp(20px,2.4vw,26px)/1.15 "Archivo Black",sans-serif;max-width:70%}
+.dc.sp .gu{color:var(--yel);font-size:21px}
+.dc.sp .pr{color:var(--yel);font-size:46px}.dc.sp .pr small{color:#fff}
+.dc.sp .pic{width:170px;height:170px;margin:-40px -18px -26px 0}
+.dc.sp .add{background:#ffffff14;border-color:#ffffff40;color:#fff}.dc.sp .add.on{background:var(--yel);color:#2a1a10;border-color:var(--yel)}
+.rib{font-size:12px;font-weight:700;background:var(--yel);color:#2a1a10;border-radius:99px;padding:3px 10px}
+.veg{width:14px;height:14px;flex:none;border:1.5px solid #2e8b2e;border-radius:3px;display:grid;place-items:center;background:#fff}.veg::after{content:"";width:6px;height:6px;border-radius:50%;background:#2e8b2e}
+.add{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--red);cursor:pointer;display:grid;place-items:center;font:700 16px Outfit,sans-serif;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.add:hover{transform:scale(1.12);border-color:var(--red)}
+.add.on{background:var(--red);border-color:var(--red);color:#fff}
+.add:active{transform:scale(.9)}
+.bd{display:inline-flex;align-items:center;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px}
+.bd.sw{color:#9a6f00;background:#f6c92b33}.bd.ch{color:#8a5a00;background:#ffe08a55}
+.hot{display:inline-block}
+mark{background:#f6c92b77;color:inherit;border-radius:3px}
+.empty{text-align:center;color:var(--mute);padding:50px 0}
+.empty button{margin-top:12px;background:var(--red);color:#fff}
+.note{color:var(--mute);font-size:14px;margin-top:6px}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dc{padding:12px 12px 0;border-radius:18px}.dc .tg{padding-right:40px}.dc .add{width:36px;height:36px;right:8px;top:8px}.dc .en{font-size:15px}.dc .gu{font-size:16px}.dc .pr{font-size:28px;padding-bottom:10px}.dc .pr small{font-size:18px}.dc .pic{width:78px;height:78px;margin:0 -16px -14px 0}.dc::before{width:120px;height:120px;right:-44px;bottom:-44px}.msh i{width:60px;height:60px}.msh .ln{display:none}.dc.sp .en{max-width:100%}.dc.sp .pic{width:120px;height:120px;margin-top:-20px}}
+#tray{position:fixed;left:50%;bottom:16px;width:min(560px,calc(100% - 24px));translate:-50% 140%;z-index:45;background:var(--night);color:#f8eee8;border-radius:24px;box-shadow:0 20px 50px #0007;transition:translate .5s cubic-bezier(.2,1.2,.3,1)}
+#tray.show{translate:-50% 0}
+#tray .tb{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 10px 8px 18px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+#tray .tb .c{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:700;flex:none}
+#tray .tb .c.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.45)}}
+#tray .tb span{flex:1}#tray .tb b{font:400 28px "Bebas Neue",sans-serif;color:var(--yel)}
+#tray .tb svg{transition:transform .3s}#tray.open .tb svg{transform:rotate(180deg)}
+#tray .tp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+#tray.open .tp{grid-template-rows:1fr}
+#tray .tp>div{overflow:hidden}
+#tray ul{list-style:none;margin:0;padding:0 18px;max-height:42vh;overflow:auto}
+#tray li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff14}
+#tray li span{flex:1}#tray li em{font-style:normal;font:400 20px "Bebas Neue",sans-serif;min-width:52px;text-align:right}
+#tray li button{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;background:none;color:#fff;cursor:pointer;font-size:18px}
+#tray li i{font-style:normal;min-width:18px;text-align:center}
+#tray .ta{display:flex;flex-wrap:wrap;gap:10px;padding:14px 18px 6px}
+#tray .ta .btn{min-height:44px;padding:0 18px;font-size:15px}
+#tray .ta .a{background:var(--yel);color:#2a1a10}#tray .ta .b{background:#ffffff14;color:#fff}#tray .ta .x{background:none;color:#c9b4a9;margin-left:auto}
+#tray small{display:block;padding:4px 18px 16px;color:#a8958b;font-size:13px}
+body.has-tray #top-btn{bottom:96px}
+#sx{position:fixed;inset:0;z-index:90;background:#120a08cc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+#sx.on{opacity:1;pointer-events:auto}
+#sx .card{position:relative;background:var(--card);color:var(--ink);border-radius:32px;width:min(420px,100%);padding:30px 26px 26px;text-align:center;transform:scale(.8) translateY(40px);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+#sx.on .card{transform:none}
+#sx .plate{width:200px;height:200px;margin:-110px auto 6px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;box-shadow:0 20px 40px #0004}
+#sx .plate img{width:86%;height:86%;object-fit:contain}
+#sx .plate.spin img{animation:spin .5s linear infinite}
+#sx .plate.land img{animation:land .9s cubic-bezier(.2,1.2,.4,1)}
+#sx h3{font-size:28px;min-height:2.2em;display:grid;place-items:center;margin-top:10px}
+#sx .meta{color:var(--mute);margin:4px 0 6px}#sx .big{font:400 46px/1 "Bebas Neue",sans-serif;color:var(--red)}
+#sx .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#sx .row2 .a{background:var(--red);color:#fff}#sx .row2 .b{background:var(--bg2);color:var(--ink)}
+#sx .cls{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);cursor:pointer;font-size:22px}
+@media(max-width:600px){.kb{min-height:0;padding-bottom:160px}.kb .ks{max-width:100%}.kb .ki{top:auto;bottom:-30px;translate:0 0;right:-20px;width:190px}.fx .sur{margin-left:0}.it .ld{display:none}.it .nm{flex:1}}
+</style>
+<section class="sec" id="menu" style="padding-bottom:60px"><div class="wrap">
+  <div class="head rv"><h2>The full menu</h2><p>Every dish and price from our printed menu. Add dishes to your plate to see the bill add up, or let us pick one for you.</p></div>
+  <div class="tools"><div class="tabs" id="tabs" role="toolbar" aria-label="Menu categories"></div>
+    <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search in English or ગુજરાતી — paneer, ઢોસા…" aria-label="Search the menu"></label>
+  </div>
+  <div id="kb"></div>
+  <div class="fx" id="fx">
+    <button data-f="sp" aria-pressed="false">Specials</button>
+    <button data-f="hot" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#e0301e" d="M17 3c-1 0-1.5 1-1.5 2C10 6 4 11 4 18c0 2 1 3 2.5 3C13 21 20 15 20 8c0-2-1-3.5-2-4 0-.6-.4-1-1-1z"/></svg>Spicy</button>
+    <button data-f="ch" aria-pressed="false">Cheesy</button>
+    <button data-f="sw" aria-pressed="false">Sweet</button>
+    <button data-f="lo" aria-pressed="false">Under ₹150</button>
+    <select id="sort" aria-label="Sort dishes"><option value="">Menu order</option><option value="up">Price: low to high</option><option value="dn">Price: high to low</option></select>
+    <button class="sur" id="sur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Surprise me</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Prices in ₹, as on our printed menu. Add extra cheese or paneer to any dish for ₹50.</p>
+</div></section>
+<div id="tray" aria-live="polite">
+  <div class="tp"><div><ul id="tl"></ul>
+    <div class="ta"><button class="btn a" id="tcopy">Copy order</button><a class="btn b" href="tel:+919409042269">Call 94090 42269</a><button class="btn x" id="tclr">Clear</button></div>
+    <small>An estimate from menu prices. Call us to place a parcel order or book a table.</small></div></div>
+  <button class="tb" id="tbtn" aria-expanded="false"><span class="c" id="tc">0</span><span>My plate</span><b id="tt">₹0</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button>
+</div>
+<div id="sx" role="dialog" aria-modal="true" aria-label="Surprise dish"><div class="card">
+  <button class="cls" id="sxc" aria-label="Close">×</button>
+  <div class="plate" id="sxp"><img alt=""></div>
+  <h3 id="sxn"></h3><div class="sxg" id="sxgu" lang="gu"></div><div class="meta" id="sxm"></div><div class="big" id="sxr"></div>
+  <div class="row2"><button class="btn a" id="sxa">Add to my plate</button><button class="btn b" id="sxg">Spin again</button></div>
+</div></div>
+
+<style>
+.gal{overflow:hidden;padding:20px 0 90px}
+.gal div{display:flex;gap:30px;width:max-content;animation:mq 50s linear infinite}
+.gal:hover div{animation-play-state:paused}
+.gal figure{margin:0;width:240px;height:240px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none;transition:transform .5s}
+.gal figure:hover{transform:scale(1.08) rotate(6deg)}
+.gal img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 14px 16px #0003)}
+</style>
+<div class="gal" aria-hidden="true"><div id="gal"></div></div>
+
+<style>
+.visit{background:var(--bg2);position:relative;overflow:hidden}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.vc{background:var(--card);border-radius:30px;padding:clamp(26px,4vw,44px);border:1px solid var(--line)}
+.vc h2{margin-bottom:20px}
+.row{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row i{width:46px;height:46px;flex:none;border-radius:14px;background:#c62a1f18;color:var(--red);display:grid;place-items:center}
+.row b{display:block}.row span{color:var(--mute)}
+.hrs{width:100%;border-collapse:collapse;margin-top:4px;font-size:15px}
+.hrs td{padding:5px 0}.hrs td:last-child{text-align:right;color:var(--mute)}
+.hrs tr.today td{color:var(--red);font-weight:700}
+.vb{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.vb .a{background:var(--red);color:#fff}.vb .b{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.pinbox{position:relative;border-radius:30px;background:var(--red);overflow:hidden;min-height:440px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.pinbox .grid2{position:absolute;inset:0;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:44px 44px;animation:pan 20s linear infinite}
+@keyframes pan{to{background-position:44px 44px}}
+.pinbox .rd{position:absolute;background:#ffffff26;border-radius:10px}
+.pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%)}
+.pin svg{animation:drop 2.4s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes drop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.pulse{position:absolute;left:50%;top:42%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ripple 2.4s infinite}.pulse::after{animation-delay:1.2s}
+@keyframes ripple{to{transform:scale(9);opacity:0}}
+.pinbox h3{font-size:30px;position:relative}.pinbox p{position:relative;margin:6px 0 0;color:#ffe2dc}
+@media(max-width:860px){.visit .wrap{grid-template-columns:minmax(0,1fr)}.pinbox{min-height:340px}}
+</style>
+<section class="sec visit" id="visit"><div class="wrap">
+  <div class="vc rv">
+    <h2>Come hungry</h2>
+    <div class="row"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Address</b><span>Golden City Rd, behind IT Park, Mota Varachha, Surat, Gujarat 394105</span></div></div>
+    <div class="row"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i><div><b>Call for table bookings &amp; parcel</b><span>+91 94090 42269</span></div></div>
+    <div class="row"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div style="flex:1"><b id="vopen">Open every evening</b><table class="hrs" id="hrs"></table></div></div>
+    <div class="vb"><a class="btn a" href="https://www.google.com/maps/search/?api=1&amp;query=Tulsi+Restaurant+Golden+City+Rd+Mota+Varachha+Surat&amp;query_place_id=ChIJgwiY5hlP4DsRF4sOHSNVP54" target="_blank" rel="noopener">Get directions</a><a class="btn b" href="tel:+919409042269">Call now</a></div>
+  </div>
+  <div class="pinbox rv" style="--d:.15s">
+    <div class="grid2"></div>
+    <div class="rd" style="left:-5%;right:-5%;top:52%;height:22px;transform:rotate(-8deg)"></div>
+    <div class="rd" style="top:-5%;bottom:-5%;left:30%;width:18px;transform:rotate(12deg)"></div>
+    <div class="rd" style="left:58%;top:16%;width:30%;height:22%;border-radius:12px;background:#ffffff1c"></div>
+    <div class="pulse"></div>
+    <div class="pin"><svg width="64" height="80" viewBox="0 0 24 30"><path fill="#f6c92b" d="M12 30S2 18.6 2 11a10 10 0 1 1 20 0c0 7.6-10 19-10 19z"/><circle cx="12" cy="11" r="6.5" fill="#fff"/><image href="logo.webp" x="6.3" y="5.3" width="11.4" height="11.4"/></svg></div>
+    <h3>Behind IT Park</h3><p>Golden City Road, Mota Varachha — dinner from 5:30 PM, seven days a week.</p>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--night);color:#d9c8be;padding:60px 0 30px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
+footer .brand{color:#fff;margin:0}
+footer nav{position:static;padding:0;color:inherit}
+footer ul{display:flex;flex-wrap:wrap;gap:22px;list-style:none;margin:0;padding:0}footer a{text-decoration:none}footer a:hover{color:var(--yel)}
+footer .fine{flex-basis:100%;border-top:1px solid #ffffff1a;padding-top:22px;font-size:14px;color:#9a877d;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+#top-btn{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 10px 26px #0004;z-index:40;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+#top-btn.on{opacity:1;transform:none;pointer-events:auto}
+</style>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><span><img src="logo.webp" alt=""></span><b>Tulsi</b><small>Restaurant</small></a>
+  <ul><li><a href="#kitchens">Kitchens</a></li><li><a href="#specials">Specials</a></li><li><a href="#menu">Menu</a></li><li><a href="#visit">Visit</a></li><li><a href="tel:+919409042269">+91 94090 42269</a></li></ul>
+  <div class="fine"><span>© <span id="yr">2026</span> Tulsi Restaurant, Mota Varachha, Surat</span><span>Pure taste · Fresh taste</span></div>
+</div></footer>
+<button id="top-btn" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// menu data: [group, section, "Name|price;..."]
+const M=[
+["Chinese","Chinese Soup","Veg Manchow Soup|70|વેજ મનચાઉ સુપ;Veg Hot & Sour Soup|70|વેજ હોટ એન્ડ સોર સુપ;Mushroom Soup|90|મશરૂમ સુપ;Veg Sweet Corn Soup|80|વેજ સ્વીટ કોર્ન સુપ;Lemon Coriander Soup|100|લેમન કોરીએન્ડર સુપ;Tomato Soup|80|ટોમેટો સુપ"],
+["Chinese","Chinese Starters","Veg Manchurian Dry|120|વેજ મન્ચુરીયન ડ્રાય;Veg Manchurian Gravy|130|વેજ મન્ચુરીયન ગ્રેવી;Rice Manchurian|150|રાઈસ મન્ચુરીયન;Chinese Bhel|150|ચાઈનીઝ ભેળ;Bombay Bhel|160|બોમ્બે ભેળ;Mushroom Manchurian Dry|180|મશરૂમ મન્ચુરીયન ડ્રાય;Baby Corn Chilli Dry|180|બેબી કોર્ન ચીલી ડ્રાય;Veg 65|170|વેજ 65;Veg Crispy|180|વેજ ક્રિસ્પી;Season Ball Dry|140|સીઝન બોલ ડ્રાય;Spring Roll|200|સ્પ્રિંગ રોલ"],
+["Chinese","Paneer Starters","Paneer Chilli Dry|180|પનીર ચીલી ડ્રાય;Paneer Chilli Gravy|190|પનીર ચીલી ગ્રેવી;Paneer Manchurian Dry|180|પનીર મન્ચુરીયન ડ્રાય;Paneer 65 Dry|200|પનીર 65 ડ્રાય;Paneer Crispy|200|પનીર ક્રિસ્પી;Paneer Momtal Dry|200|પનીર મોમતાલ ડ્રાય;Paneer Smokey Dry|200|પનીર સ્મોકી ડ્રાય;Paneer Ching-Chong Dry|190|પનીર ચિંગ-ચોંગ ડ્રાય"],
+["Chinese","Noodles","Hakka Noodles|130|હક્કા નૂડલ્સ;Schezwan Noodles|140|શેઝવાન નૂડલ્સ;Singapuri Noodles|140|સિંગાપુરી નૂડલ્સ;Mushroom Noodles|150|મશરૂમ નૂડલ્સ;Manchurian Noodles|140|મન્ચુરીયન નૂડલ્સ"],
+["Chinese","Chinese Rice","Veg Fried Rice|130|વેજ ફ્રાઈડ રાઈસ;Schezwan Fried Rice|140|શેઝવાન ફ્રાઈડ રાઈસ;Singapuri Fried Rice|140|સિંગાપુરી ફ્રાઈડ રાઈસ;Mushroom Fried Rice|150|મશરૂમ ફ્રાઈડ રાઈસ;Hongkong Fried Rice|150|હોંગકોંગ ફ્રાઈડ રાઈસ;Triple Schezwan Rice|180|ટ્રીપલ શેઝવાન રાઈસ;American Fried Rice|150|અમેરિકન ફ્રાઈડ રાઈસ;Mongolian Rice|200|મોંગોલિયન રાઈસ"],
+["Sizzlers","Sizzlers","Mongolian Sizzler|380|મોંગોલિયન સિઝલર;Chilli Paneer Sizzler|380|ચીલી પનીર સિઝલર;Paneer Shashlik Sizzler|380|પનીર શાશલિક સિઝલર;Paneer Stick Sizzler|400|પનીર સ્ટીક સિઝલર"],
+["Tandoor","Tandoori Roast","Hara Bhara Kabab|160|હરાભરા કબાબ;Cheese Hara Bhara Kabab|180|ચીઝ હરાભરા કબાબ;Paneer Tikka Dry|180|પનીર ટિક્કા ડ્રાય;Paneer Garlic Tikka|190|પનીર ગાર્લિક ટિક્કા;Cheese Paneer Tikka|220|ચીઝ પનીર ટિક્કા;Kasundi Paneer Tikka|190|કાસુંદી પનીર ટિક્કા;Paneer Hariyali Tikka|180|પનીર હરિયાળી ટિક્કા;Pudina Tikka|180|ફુદીના ટિક્કા;Paneer Banjara Tikka|190|પનીર બંજારા ટિક્કા;Paneer Malai (Sweet)|200|પનીર મલાઈ (સ્વીટ);Multani Mushroom Tikka|220|મુલતાની મશરૂમ ટિક્કા;Tandoori Platter|220|તંદૂરી પ્લેટર"],
+["Punjabi","Cheese Sabji","Cheese Butter Masala|200|ચીઝ બટર મસાલા;Cheese Angara|240|ચીઝ અંગારા;Cheese Anguri|220|ચીઝ અંગૂરી;Cheese Begum Bahar|230|ચીઝ બેગમ બહાર"],
+["Punjabi","Kaju Sabji","Kaju Masala|220|કાજુ મસાલા;Kaju Curry|220|કાજુ કરી;Kaju Paneer Cheese|240|કાજુ પનીર ચીઝ;Kaju Angara|250|કાજુ અંગારા;Kaju Kadai|240|કાજુ કડાઈ;Khoya Kaju|250|ખોયા કાજુ;Kaju Handi|240|કાજુ હાંડી;Kaju Balti|240|કાજુ બાલ્ટી;Kaju Garlic Tawa|240|કાજુ ગાર્લિક તવા;Tulsi Special Kaju|250|તુલસી સ્પેશિયલ કાજુ"],
+["Punjabi","Veg Sabji","Mix Veg Masala|150|મિક્સ વેજ મસાલા;Veg Kheema Masala|170|વેજ ખીમા મસાલા;Veg Angara Masala|220|વેજ અંગારા મસાલા;Veg Kadai Masala|180|વેજ કડાઈ મસાલા;Veg Hyderabadi Masala|170|વેજ હૈદરાબાદી મસાલા;Veg Kolhapuri Masala|170|વેજ કોલ્હાપુરી મસાલા;Veg Diwani Handi|220|વેજ દીવાની હાંડી;Veg Makhanwala|170|વેજ મખનવાલા;Veg Tawa Masala|190|વેજ તવા મસાલા;Veg Patiyala Masala|200|વેજ પટિયાલા મસાલા;Chana Masala|160|ચણા મસાલા;Jeera Aloo Masala|150|જીરા આલુ મસાલા;Aloo Mutter|150|આલુ મટર;Dum Aloo|180|દમ આલુ;Tulsi Veg Special|220|તુલસી વેજ સ્પેશિયલ"],
+["Punjabi","Paneer Sabji","Paneer Butter Masala|200|પનીર બટર મસાલા;Paneer Bhurji|220|પનીર ભુરજી;Paneer Tikka Masala|200|પનીર ટિક્કા મસાલા;Paneer Handi Masala|200|પનીર હાંડી મસાલા;Paneer Kadai Masala|210|પનીર કડાઈ મસાલા;Paneer Tufani|220|પનીર તુફાની;Paneer Nazakat|230|પનીર નઝાકત;Paneer Angara|230|પનીર અંગારા;Paneer Anguri|230|પનીર અંગૂરી;Paneer Golden|240|પનીર ગોલ્ડન;Paneer Chatpata|210|પનીર ચટપટા;Paneer Silsila|210|પનીર સિલસિલા;Paneer Tawa|220|પનીર તવા;Paneer Mirchi Masala|240|પનીર મિર્ચી મસાલા;Paneer Lababdar|220|પનીર લબાબદાર;Paneer Changari|200|પનીર ચંગારી;Paneer Lasaniya|200|પનીર લસણીયા;Paneer Garlic Tawa|230|પનીર ગાર્લિક તવા;Shahi Paneer|200|શાહી પનીર;Paneer Shahi Kurma (Sweet)|220|પનીર શાહી કુરમા (સ્વીટ);Paneer Hyderabadi|200|પનીર હૈદરાબાદી;Paneer Patiyala|210|પનીર પટિયાલા;Palak Paneer|190|પાલક પનીર;Plain Palak|150|પ્લેન પાલક;Paneer Tandoori Tawa|220|પનીર તંદૂરી તવા;Paneer Begum Bahar|220|પનીર બેગમ બહાર;Paneer Mushroom|230|પનીર મશરૂમ;Paneer Jwala Mukhi|240|પનીર જ્વાલામુખી;Paneer Hariyali|200|પનીર હરિયાળી;Paneer Raja Rani|230|પનીર રાજા રાની;Tulsi Special Paneer|250|તુલસી સ્પેશિયલ પનીર"],
+["Tandoor","Tandoori Roti","Plain Roti|20|પ્લેન રોટી;Butter Roti|25|બટર રોટી;Plain Naan|35|પ્લેન નાન;Butter Naan|45|બટર નાન;Cheese Naan|100|ચીઝ નાન;Cheese Garlic Naan|110|ચીઝ ગાર્લિક નાન;Cheese Chilli Garlic Naan|120|ચીઝ ચીલી ગાર્લિક નાન;Garlic Naan|70|ગાર્લિક નાન;Stuffed Naan|80|સ્ટફ નાન;Kashmiri Naan (Sweet)|100|કાશ્મીરી નાન (સ્વીટ);Plain Kulcha|35|પ્લેન કુલચા;Butter Kulcha|40|બટર કુલચા;Garlic Kulcha|50|ગાર્લિક કુલચા;Stuffed Kulcha|70|સ્ટફ કુલચા;Onion Kulcha|50|ઓનિયન કુલચા;Plain Paratha|35|પ્લેન પરાઠા;Butter Paratha|40|બટર પરાઠા;Lachha Paratha|45|લચ્છા પરાઠા;Stuffed Paratha|60|સ્ટફ પરાઠા;Palak Roti|60|પાલક રોટી;Missi Roti|60|મિસ્સી રોટી"],
+["Punjabi","Rice & Dal","Plain Rice|70|પ્લેન રાઈસ;Jeera Rice|90|જીરા રાઈસ;Steam Rice|80|સ્ટીમ રાઈસ;Veg Pulav|150|વેજ પુલાવ;Veg Biryani|170|વેજ બિરયાની;Paneer Pulav|180|પનીર પુલાવ;Hyderabadi Biryani|180|હૈદરાબાદી બિરયાની;Dum Biryani|200|દમ બિરયાની;Kaju Pulav|180|કાજુ પુલાવ;Masala Rice|150|મસાલા રાઈસ;Dal Fry|100|દાળ ફ્રાય;Dal Tadka|120|દાળ તડકા"],
+["Dosa","Paper Dosa","Paper|40|પેપર;Butter Paper|50|બટર પેપર;Nylon Paper|50|નાયલોન પેપર;Garlic Paper|60|ગાર્લિક પેપર;Cheese Paper|100|ચીઝ પેપર;Garlic Cheese Paper|120|ગાર્લિક ચીઝ પેપર;Lemon Mari Paper|70|લેમન મરી પેપર;Cheese Tomato Paper|120|ચીઝ ટોમેટો પેપર"],
+["Dosa","Mysore","Oil Mysore|40|ઓઈલ મૈસુર;Butter Mysore|50|બટર મૈસુર;Cheese Mysore|50|ચીઝ મૈસુર;Palak Paneer Mysore|60|પાલક પનીર મૈસુર;Paneer Bhurji Mysore|100|પનીર ભુરજી મૈસુર;Cheese Paneer Surma Mysore|120|ચીઝ પનીર સુરમા મૈસુર;Gotala Mysore|70|ગોટાળા મૈસુર;Special Patiyala Mysore|120|સ્પેશિયલ પટિયાલા મૈસુર"],
+["Dosa","Masala & Fancy Dosa","Masala Dosa|100|મસાલા ઢોસા;Paneer Masala Dosa|150|પનીર મસાલા ઢોસા;Cheese Masala Dosa|150|ચીઝ મસાલા ઢોસા;Cheese Paneer Masala Dosa|180|ચીઝ પનીર મસાલા ઢોસા;Special Masala Dosa|200|સ્પેશિયલ મસાલા ઢોસા;Aloo Palak Dosa|150|આલુ પાલક ઢોસા;Palak Paneer Dosa|170|પાલક પનીર ઢોસા;Cheese Palak Paneer Dosa|200|ચીઝ પાલક પનીર ઢોસા;Jini Roll Dosa|180|જીની રોલ ઢોસા;Sweet Corn Dosa|150|સ્વીટ કોર્ન ઢોસા;Sweet Corn Cheese Dosa|180|સ્વીટ કોર્ન ચીઝ ઢોસા;Spring Roll Dosa|190|સ્પ્રિંગ રોલ ઢોસા;Chinese Dosa|190|ચાઈનીઝ ઢોસા;Sandwich Dosa|190|સેન્ડવીચ ઢોસા;Hyderabadi Dosa|190|હૈદરાબાદી ઢોસા;Dilkhush Dosa|220|દિલખુશ ઢોસા;Raja Rani Dosa|220|રાજા રાની ઢોસા;Green Chilli Dosa|190|ગ્રીન ચીલી ઢોસા;Cheese Pasta Dosa|180|ચીઝ પાસ્તા ઢોસા;Rimzim Dosa|190|રીમઝીમ ઢોસા;Crunchy Dosa|190|ક્રન્ચી ઢોસા;Mexican Dosa|200|મેક્સિકન ઢોસા;Paneer Chilli Dosa|190|પનીર ચીલી ઢોસા;Pizza Dosa|220|પિઝા ઢોસા;Tulsi Special Dosa|220|તુલસી સ્પેશિયલ ઢોસા"],
+["Pav Bhaji","Pav Bhaji","Pav Bhaji|100|પાવભાજી;Green Bhaji|140|ગ્રીન ભાજી;Cheese Paneer Pav Bhaji|180|ચીઝ પનીર પાવભાજી;Cheese Tukda Bhaji|150|ચીઝ ટુકડા ભાજી;Cheese Pav Bhaji|140|ચીઝ પાવભાજી;Green Paneer Bhaji|180|ગ્રીન પનીર ભાજી;Green Cheese Bhaji|180|ગ્રીન ચીઝ ભાજી;Special Tulsi Bhaji|200|સ્પેશિયલ તુલસી ભાજી"],
+["Pav Bhaji","Pav","Pav|5|પાવ;Butter Pav|10|બટર પાવ;Masala Pav|120|મસાલા પાવ;Paneer Masala Pav|150|પનીર મસાલા પાવ;Cheese Masala Pav|150|ચીઝ મસાલા પાવ;Special Masala Pav|200|સ્પેશિયલ મસાલા પાવ"],
+["Sides","Salad & Sides","Green Salad|50|ગ્રીન સલાડ;Cucumber Salad|60|કુકુમ્બર સલાડ;Masala Buttermilk|20|મસાલા છાશ;Veg Raita|70|વેજ રાયતું;Roasted Papad|20|રોસ્ટેડ પાપડ;Masala Papad|40|મસાલા પાપડ;Fry Papad|30|ફ્રાય પાપડ;Cheese Masala Papad|60|ચીઝ મસાલા પાપડ;Cold Drinks|20|કોલ્ડ ડ્રિંક્સ"],
+["Sides","Extra","Extra Cheese|50|એક્સ્ટ્રા ચીઝ;Extra Paneer|50|એક્સ્ટ્રા પનીર"]
+].map(([g,s,l])=>({g,s,items:l.split(';').map(x=>{const[n,p,gu]=x.split('|');return{n,p:+p,gu}})}));
+const all=M.flatMap(s=>s.items);
+
+// kitchens
+const K=[["Punjabi","Punjabi","Kaju, paneer & veg curries, biryani and dal","f23"],["Tandoor","Tandoor","Tikkas, kababs, naan, kulcha and paratha","f29"],["Dosa","Dosa","Paper, Mysore and 25 fancy masala dosas","f39"],["Pav Bhaji","Pav Bhaji","Buttery bhaji, green bhaji and masala pav","f47"],["Chinese","Chinese","Soups, Manchurian, noodles and fried rice","f5"],["Sizzlers","Sizzlers","Served smoking hot on a cast-iron plate","f9"]];
+const cnt=g=>M.filter(s=>s.g===g).reduce((a,s)=>a+s.items.length,0);
+$('#kit').innerHTML=K.map(([g,t,d,f],i)=>`<button class="kc rv" style="--d:${i*.08}s" data-g="${g}"><span class="n">${cnt(g)} dishes</span><h3>${t}</h3><p>${d}</p><img src="food/${f}.webp" alt="${t}" loading="lazy"></button>`).join('');
+
+// marquee + gallery
+const mqw=["Punjabi","Tandoor","Masala Dosa","Pav Bhaji","Hakka Noodles","Sizzlers","Paneer Tikka","Kaju Curry","Garlic Naan"];
+$('#mq').innerHTML=[...mqw,...mqw].map(w=>`<span>${w}</span>`).join('');
+const gf=["f19","f39","f47","f15","f5","f31","f35","f9","f23","f29","f11"];
+$('#gal').innerHTML=[...gf,...gf].map(f=>`<figure><img src="food/${f}.webp" alt="" loading="lazy"></figure>`).join('');
+
+// specials
+const S=[["Tulsi Special Kaju","Kaju sabji",250],["Tulsi Special Paneer","Paneer sabji",250],["Tulsi Veg Special","Veg sabji",220],["Tulsi Special Dosa","Fancy dosa",220],["Special Tulsi Bhaji","Pav bhaji",200],["Paneer Stick Sizzler","Sizzler",400]];
+const leafI='<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#5ba53b" d="M20 4C9 4 4 9 4 16c0 1.3.2 2.6.6 3.6C6 13 10 9 15 7c-4 3-7 7-8.6 12.4C8 20 9.5 20 11 20c6 0 9-5 9-16z"/></svg>';
+$('#sl').innerHTML=S.map(([n,c,p])=>`<li><i>${leafI}</i><div><b>${n}</b><small>${c}</small></div><span>₹${p}</span></li>`).join('');
+
+// stats
+const dosaN=M.filter(s=>s.g==='Dosa').reduce((a,s)=>a+s.items.length,0),panN=all.filter(i=>/paneer/i.test(i.n)).length;
+const ST=[[all.length,"+","dishes on the menu"],[dosaN,"","styles of dosa"],[panN,"","paneer dishes"],[Math.min(...all.filter(i=>i.p>=20).map(i=>i.p)),"₹","for a fresh roti"]];
+$('#stats').innerHTML=ST.map(([v,s,l])=>`<div class="rv"><b data-v="${v}" data-s="${s}">${s==='₹'?'₹':''}0${s==='+'?'+':''}</b><span>${l}</span></div>`).join('');
+
+// menu render
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const IMG={"Chinese Soup":"f5","Chinese Starters":"f9","Paneer Starters":"f11","Noodles":"f5","Chinese Rice":"f5","Sizzlers":"f11","Tandoori Roast":"f15","Cheese Sabji":"f19","Kaju Sabji":"f19","Veg Sabji":"f23","Paneer Sabji":"f19","Tandoori Roti":"f29","Rice & Dal":"f35","Paper Dosa":"f39","Mysore":"f39","Masala & Fancy Dosa":"f39","Pav Bhaji":"f47","Pav":"f47","Salad & Sides":"f23","Extra":"f31"};
+const ALT={"Chinese Starters":["f9","f11","f5"],"Paneer Starters":["f11","f9"],"Cheese Sabji":["f19","f23"],"Kaju Sabji":["f19","f23"],"Veg Sabji":["f23","f19"],"Paneer Sabji":["f19","f23"],"Tandoori Roti":["f29","f31"],"Rice & Dal":["f35","f5"],"Tandoori Roast":["f15","f11"],"Sizzlers":["f11","f9"],"Salad & Sides":["logo"],"Extra":["logo"]};
+M.forEach(s=>s.items.forEach((i,k)=>{i.s=s.s;i.g=s.g;const A=ALT[s.s]||[IMG[s.s]];i.f=A[k%A.length];i.r=(k*67%80)-40}));
+const SG={"Chinese Soup":"ચાઈનીઝ સુપ","Chinese Starters":"ચાઈનીઝ સ્ટાર્ટર્સ","Paneer Starters":"પનીર સ્ટાર્ટર્સ","Noodles":"નૂડલ્સ","Chinese Rice":"ચાઈનીઝ રાઈસ","Sizzlers":"સિઝલર્સ","Tandoori Roast":"તંદૂરી રોસ્ટ","Cheese Sabji":"ચીઝ સબ્જી","Kaju Sabji":"કાજુ સબ્જી","Veg Sabji":"વેજ સબ્જી","Paneer Sabji":"પનીર સબ્જી","Tandoori Roti":"તંદૂરી રોટી","Rice & Dal":"રાઈસ અને દાળ","Paper Dosa":"પેપર ઢોસા","Mysore":"મૈસુર ઢોસા","Masala & Fancy Dosa":"મસાલા અને ફેન્સી ઢોસા","Pav Bhaji":"પાવભાજી","Pav":"પાવ","Salad & Sides":"સલાડ અને સાઈડ્સ","Extra":"એક્સ્ટ્રા"};
+const KG={Punjabi:"પંજાબી",Tandoor:"તંદૂર",Chinese:"ચાઈનીઝ",Dosa:"ઢોસા","Pav Bhaji":"પાવભાજી",Sizzlers:"સિઝલર્સ",Sides:"સાઈડ્સ",All:"આખું મેનુ"};
+const KD={All:["Everything we cook","Over 250 vegetarian dishes from six kitchens, all on one menu.","f19"],Sides:["Sides & extras","Salads, raita, papad, buttermilk and cold drinks to round off the meal.","f31"]};
+K.forEach(([g,t,d,f])=>KD[g]=[t,d,f]);
+const groups=["Punjabi","Tandoor","Chinese","Dosa","Pav Bhaji","Sizzlers","Sides","All"];
+const isHot=n=>/chilli|schezwan|angara|mirchi|jwala|tufani|kolhapuri|hot & sour|65/i.test(n),isCh=n=>/cheese/i.test(n),isSw=n=>/\(sweet\)/i.test(n),isSp=n=>/tulsi|special/i.test(n);
+const chili='<svg class="hot" width="13" height="13" viewBox="0 0 24 24" aria-label="Spicy"><path fill="#e0301e" d="M17 3c-1 0-1.5 1-1.5 2C10 6 4 11 4 18c0 2 1 3 2.5 3C13 21 20 15 20 8c0-2-1-3.5-2-4 0-.6-.4-1-1-1z"/></svg>';
+let cur="Punjabi",F=new Set(),plate={};
+try{plate=JSON.parse(localStorage.getItem('tulsiPlate')||'{}')||{}}catch(e){}
+const byName=Object.fromEntries(all.map(i=>[i.n,i]));
+for(const k in plate)if(!byName[k])delete plate[k];
+$('#tabs').innerHTML=groups.map(g=>`<button data-g="${g}" aria-pressed="${g===cur}"><img src="${g==='All'?'logo.webp':'food/'+KD[g][2]+'.webp'}" alt=""><span>${g}<small lang="gu">${KG[g]}</small></span></button>`).join('');
+const hl=(t,q)=>{const e=esc(t);if(!q)return e;const i=t.toLowerCase().indexOf(q);return i<0?e:esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+const pass=i=>(!F.has('sp')||isSp(i.n))&&(!F.has('hot')||isHot(i.n))&&(!F.has('ch')||isCh(i.n))&&(!F.has('sw')||isSw(i.n))&&(!F.has('lo')||i.p<150);
+let lastKb='';
+function banner(g){
+  if(g===lastKb)return;lastKb=g;
+  const [t,d,f]=KD[g],its=g==='All'?all:all.filter(i=>i.g===g),ps=its.map(i=>i.p).filter(p=>p>=20);
+  $('#kb').innerHTML=`<div class="kb"><span class="wm">${esc(t)}</span><h3>${esc(t)}<span class="kg" lang="gu">${KG[g]}</span></h3><p>${esc(d)}</p><div class="ks"><span><b>${its.length}</b>dishes</span><span><b>₹${Math.min(...ps)}–${Math.max(...ps)}</b>price range</span><span><b>${its.filter(i=>isSp(i.n)).length}</b>specials</span></div><div class="ki"><img src="food/${f}.webp" alt=""></div></div>`;
+}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
+  banner(q?'All':cur);
+  const secs=M.filter(s=>q||cur==="All"||s.g===cur).map(s=>{let it=s.items.filter(i=>pass(i)&&(!q||i.n.toLowerCase().includes(q)||(i.gu||'').includes(q)||s.s.toLowerCase().includes(q)||(SG[s.s]||'').includes(q)));if(so)it=[...it].sort((a,b)=>so==='up'?a.p-b.p:b.p-a.p);return{...s,items:it}}).filter(s=>s.items.length);
+  let dI=0;const D=()=>`--d:${Math.min(dI++,14)*.035}s`;
+  $('#grid').innerHTML=secs.length?secs.map(s=>`<div class="ms"><div class="msh"><i><img src="${IMG[s.s]?'food/'+IMG[s.s]+'.webp':'logo.webp'}" alt="" loading="lazy"></i><div><h3>${esc(s.s)}</h3><span class="g">${esc(SG[s.s]||'')}</span></div><span class="ln"></span><span class="ct">${s.items.length} ${s.items.length>1?'dishes':'dish'}</span></div><div class="cards">${s.items.map(i=>{const n=i.n.replace(' (Sweet)',''),g=(i.gu||'').replace(' (સ્વીટ)',''),c=plate[i.n]||0,sp=/tulsi/i.test(n);return`<div class="it dc${sp?' sp':''}" data-n="${esc(i.n)}" style="${D()}"><div class="tg"><span class="veg" title="Vegetarian"></span>${sp?'<span class="rib">Chef’s special</span>':''}${isHot(n)?chili:''}${isSw(i.n)?'<span class="bd sw">Sweet</span>':''}${isCh(n)&&!sp?'<span class="bd ch">Cheesy</span>':''}</div><div class="en">${hl(n,q)}</div><div class="gu" lang="gu">${hl(g,q)}</div><div class="bt"><span class="pr"><small>₹</small>${i.p}</span><img class="pic" src="${i.f==='logo'?'logo.webp':'food/'+(i.f||'f19')+'.webp'}" style="--r:${i.r}deg" alt="" loading="lazy"></div><button class="add${c?' on':''}" aria-label="Add ${esc(n)} to my plate">${c||'+'}</button></div>`}).join('')}</div></div>`).join(''):`<div class="empty"><p>No dishes match${q?` “${esc(q)}”`:''} with these filters.</p><button class="btn" id="clr">Clear filters</button></div>`;
+}
+function syncTabs(){const q=$('#q').value.trim();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',q?b.dataset.g==='All':b.dataset.g===cur))}
+function setG(g){cur=g;$('#q').value='';syncTabs();render()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setG(b.dataset.g);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}});
+$('#q').addEventListener('input',()=>{syncTabs();render()});
+$('#sort').addEventListener('change',render);
+$('#fx').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;F.has(f)?F.delete(f):F.add(f);b.setAttribute('aria-pressed',F.has(f));render()});
+$('#kit').addEventListener('click',e=>{const b=e.target.closest('.kc');if(b){setG(b.dataset.g);$('#menu').scrollIntoView({behavior:'smooth'})}});
+
+// plate tray
+const tray=$('#tray');
+function save(){try{localStorage.setItem('tulsiPlate',JSON.stringify(plate))}catch(e){}}
+function drawTray(bump){
+  const ks=Object.keys(plate),n=ks.reduce((a,k)=>a+plate[k],0),tot=ks.reduce((a,k)=>a+plate[k]*byName[k].p,0);
+  $('#tc').textContent=n;$('#tt').textContent='₹'+tot;
+  tray.classList.toggle('show',n>0);document.body.classList.toggle('has-tray',n>0);
+  if(!n){tray.classList.remove('open');$('#tbtn').setAttribute('aria-expanded',false)}
+  $('#tl').innerHTML=ks.map(k=>`<li data-n="${esc(k)}"><span>${esc(k.replace(' (Sweet)',''))}<small lang="gu">${esc(byName[k].gu||'')}</small></span><button data-d="-1" aria-label="Remove one">−</button><i>${plate[k]}</i><button data-d="1" aria-label="Add one">+</button><em>₹${plate[k]*byName[k].p}</em></li>`).join('');
+  if(bump){const c=$('#tc');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+}
+function change(name,d,from){
+  plate[name]=(plate[name]||0)+d;if(plate[name]<=0)delete plate[name];
+  save();drawTray(d>0);
+  document.querySelectorAll('.it').forEach(r=>{if(r.dataset.n===name){const b=r.querySelector('.add'),c=plate[name]||0;b.textContent=c||'+';b.classList.toggle('on',!!c)}});
+  if(d>0&&from&&!RM)fly(from,byName[name].f);
+}
+function fly(el,f){
+  const a=el.getBoundingClientRect(),t=$('#tc').getBoundingClientRect(),im=document.createElement('img');
+  im.src=f==='logo'?'logo.webp':'food/'+(f||'f19')+'.webp';im.alt='';
+  Object.assign(im.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:'56px',height:'56px',objectFit:'contain',zIndex:95,pointerEvents:'none'});
+  document.body.appendChild(im);
+  const dx=t.left-a.left,dy=t.top-a.top;
+  im.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(1.3) rotate(180deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(360deg)`,opacity:.4}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>im.remove();
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)change(b.closest('.it').dataset.n,1,b);if(e.target.id==='clr'){F.clear();document.querySelectorAll('#fx [data-f]').forEach(x=>x.setAttribute('aria-pressed',false));$('#q').value='';syncTabs();render()}});
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)change(b.closest('li').dataset.n,+b.dataset.d)});
+$('#tbtn').addEventListener('click',()=>{const o=tray.classList.toggle('open');$('#tbtn').setAttribute('aria-expanded',o)});
+$('#tclr').addEventListener('click',()=>{plate={};save();drawTray();render()});
+$('#tcopy').addEventListener('click',async e=>{
+  const ks=Object.keys(plate),tot=ks.reduce((a,k)=>a+plate[k]*byName[k].p,0);
+  const txt='Hi Tulsi Restaurant, I would like to order:\n'+ks.map(k=>`${plate[k]} × ${k} (${byName[k].gu}) — ₹${plate[k]*byName[k].p}`).join('\n')+`\nEstimated total: ₹${tot}`;
+  const b=e.currentTarget;try{await navigator.clipboard.writeText(txt);b.textContent='Copied!'}catch(err){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy order',1800);
+});
+drawTray();
+
+// surprise me
+const sx=$('#sx');let pick=null,spinT=0;
+function spin(){
+  const pool=all.filter(i=>i.p>=60&&pass(i)),list=pool.length?pool:all.filter(i=>i.p>=60);
+  pick=list[Math.floor(Math.random()*list.length)];
+  const pl=$('#sxp'),nm=$('#sxn');pl.className='plate spin';$('#sxm').textContent='Picking a dish…';$('#sxr').textContent='';$('#sxa').disabled=true;
+  let k=0;clearTimeout(spinT);
+  const tick=()=>{const r=list[Math.floor(Math.random()*list.length)];nm.textContent=r.n.replace(' (Sweet)','');$('#sxgu').textContent=r.gu||'';pl.querySelector('img').src=r.f==='logo'?'logo.webp':'food/'+(r.f||'f19')+'.webp';k++;
+    if(k<(RM?1:14))spinT=setTimeout(tick,40+k*k*1.1);else{nm.textContent=pick.n.replace(' (Sweet)','');$('#sxgu').textContent=pick.gu||'';pl.querySelector('img').src=pick.f==='logo'?'logo.webp':'food/'+(pick.f||'f19')+'.webp';pl.className='plate land';$('#sxm').textContent=pick.s+' · '+pick.g;$('#sxr').textContent='₹'+pick.p;$('#sxa').disabled=false}};
+  tick();
+}
+$('#sur').addEventListener('click',()=>{sx.classList.add('on');spin();$('#sxc').focus()});
+$('#sxg').addEventListener('click',spin);
+$('#sxa').addEventListener('click',e=>{if(pick){change(pick.n,1,$('#sxp'));sx.classList.remove('on')}});
+const closeSx=()=>{sx.classList.remove('on');clearTimeout(spinT)};
+$('#sxc').addEventListener('click',closeSx);
+sx.addEventListener('click',e=>{if(e.target===sx)closeSx()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSx()});
+
+render();
+
+// hours (IST)
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+let ist;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'long',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));ist={d:p.weekday,m:(+p.hour%24)*60+ +p.minute}}catch(e){const n=new Date();ist={d:days[n.getDay()],m:n.getHours()*60+n.getMinutes()}}
+const open=ist.m>=330&&ist.m<690;
+$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${days[i]===ist.d?'today':''}"><td>${days[i]}</td><td>5:30 PM – 11:30 PM</td></tr>`).join('');
+$('#hopen').textContent=open?'Open now · until 11:30 PM':(ist.m<330?'Opens today at 5:30 PM':'Closed now · opens 5:30 PM');
+if(!open)$('#hdot').classList.add('off');
+$('#vopen').textContent=open?'Open now':'Closed now — we open at 5:30 PM';
+$('#yr').textContent=new Date().getFullYear();
+
+// leaves
+const L='<svg viewBox="0 0 24 24"><path fill="#6fc04a" d="M12 2C6 6 4 11 6 17c1 2 3 4 6 5 3-1 5-3 6-5 2-6 0-11-6-15z"/><path d="M12 4v17" stroke="#3d7d22" stroke-width="1.2"/></svg>';
+$('#leaves').innerHTML=Array.from({length:14},()=>`<span class="leaf" style="left:${Math.random()*100}%;--s:${14+Math.random()*22}px;--t:${11+Math.random()*12}s;--d:${-Math.random()*20}s;--dx:${(Math.random()-.5)*300}px;--r:${(Math.random()-.5)*900}deg">${L}</span>`).join('');
+
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const b=e.target.querySelector('[data-v]');if(b)count(b)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(b){const v=+b.dataset.v,s=b.dataset.s,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600),x=Math.round(v*(1-(1-k)**3));b.textContent=(s==='₹'?'₹':'')+x+(s==='+'?'+':'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+// nav + progress + back to top
+const nav=$('#nav'),bar=$('#bar'),tb=$('#top-btn');
+const onS=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>40);bar.style.transform=`scaleX(${h>0?y/h:0})`;tb.classList.toggle('on',y>700)};
+addEventListener('scroll',onS,{passive:true});onS();
+tb.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const links=$('#links'),bg=$('#burger');
+bg.addEventListener('click',()=>{const o=links.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+// parallax + tilt
+const stage=$('#stage'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm&&matchMedia('(pointer:fine)').matches){
+  $('.hero').addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;stage.querySelectorAll('[data-depth]').forEach(el=>{const d=+el.dataset.depth;el.style.translate=`${-x*d}px ${-y*d}px`})});
+  document.querySelectorAll('.kc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+}
+}
+</script>
+</body>
+</html>
