@@ -30,7 +30,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 #loader{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;animation:lgo .4s .9s forwards}
 #loader div{width:150px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 0 #fff6;animation:pulse 1.4s infinite}
 #loader img{width:120px;animation:pop .8s cubic-bezier(.3,1.6,.5,1)}
-@keyframes lgo{to{opacity:0;visibility:hidden}}@keyframes pulse{70%{box-shadow:0 0 0 40px #fff0}100%{box-shadow:0 0 0 0 #fff0}}@keyframes pop{from{transform:scale(.2) rotate(-90deg)}}
+@keyframes lgo{to{opacity:0;visibility:hidden}}@keyframes pulse{70%{box-shadow:0 0 0 40px #fff0}100%{box-shadow:0 0 0 0 #fff0}}@keyframes pop{from{transform:scale(.2);opacity:0}}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--yel);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 #nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:14px 0;color:#fff}
 #nav.solid{background:color-mix(in srgb,var(--red) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 6px 30px #0003;padding:8px 0}
@@ -74,12 +74,20 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .dot{width:9px;height:9px;border-radius:50%;background:#7dff6b;box-shadow:0 0 0 0 #7dff6b;animation:blink 1.6s infinite}.dot.off{background:#ffb4a8;animation:none}
 @keyframes blink{70%{box-shadow:0 0 0 9px #7dff6b00}}
 .stage{position:relative;aspect-ratio:1;width:100%;max-width:640px;margin-left:auto}
-.ring{position:absolute;inset:4%;border-radius:50%;border:2px dashed #ffffff40;animation:spin 60s linear infinite}
-.ring.r2{inset:16%;border:1px solid #ffffff22;animation-duration:40s;animation-direction:reverse}
-.bowl{position:absolute;inset:17%;animation:spin 38s linear infinite;filter:drop-shadow(0 40px 50px #0006)}
+.ring{position:absolute;inset:4%;border-radius:50%;border:2px dashed #ffffff40;animation:rp 6s ease-in-out infinite}
+.ring.r2{inset:16%;border:1px solid #ffffff22;animation-duration:8s;animation-delay:-3s}
+.bowl{position:absolute;inset:17%;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 40px 50px #0006)}
+.bowl .shine{inset:3%}
 .bowl img{width:100%;height:100%;object-fit:contain;opacity:0;animation:land 1.4s 1s cubic-bezier(.2,1.2,.4,1) forwards}
-@keyframes land{from{opacity:0;transform:scale(.4) rotate(-120deg)}to{opacity:1;transform:none}}
+@keyframes land{from{opacity:0;transform:scale(.55);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.035)}}
+@keyframes sheen{0%,35%{transform:translateX(-130%) skewX(-20deg)}75%,100%{transform:translateX(230%) skewX(-20deg)}}
+@keyframes halo{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes rp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.45}}
+.shine{position:absolute;border-radius:50%;overflow:hidden;pointer-events:none}
+.shine::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(90deg,transparent,#ffffff70,transparent);mix-blend-mode:soft-light;animation:sheen 5s ease-in-out infinite;animation-delay:var(--sd,0s)}
+.halo{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffd36a88 0,#ff8a4a33 45%,transparent 70%);animation:halo 5s ease-in-out infinite;pointer-events:none}
 .fl{position:absolute;width:var(--w);left:var(--x);top:var(--y);filter:drop-shadow(0 18px 24px #0005);opacity:0;animation:pin .9s var(--d) cubic-bezier(.3,1.5,.5,1) forwards}
 .fl img{animation:bob 5s ease-in-out infinite;animation-delay:var(--b)}
 @keyframes pin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
@@ -110,7 +118,8 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
     </div>
     <div class="stage" id="stage">
       <div class="ring"></div><div class="ring r2"></div>
-      <div class="bowl" data-depth="10"><img src="food/f19.webp" alt="Kaju curry in a copper bowl"></div>
+      <div class="halo" style="inset:8%"></div>
+      <div class="bowl" data-depth="10"><img src="food/f19.webp" alt="Kaju curry in a copper bowl"><span class="shine" style="--sd:2.5s"></span></div>
       <div class="steam"><i style="--l:20px;--s:0s"></i><i style="--l:50px;--s:1.3s"></i><i style="--l:80px;--s:2.6s"></i></div>
       <div class="fl" data-depth="30" style="--w:40%;--x:-6%;--y:58%;--d:1.6s;--b:0s"><img src="food/f39.webp" alt="Masala dosa"></div>
       <div class="fl" data-depth="40" style="--w:33%;--x:70%;--y:62%;--d:1.8s;--b:1.2s"><img src="food/f47.webp" alt="Pav bhaji"></div>
@@ -170,7 +179,8 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .plate .p1{position:absolute;left:4%;top:2%;width:74%;filter:drop-shadow(0 30px 30px #000a);animation:bob 7s ease-in-out infinite}
 .plate .p2{position:absolute;right:0;bottom:4%;width:60%;filter:drop-shadow(0 30px 30px #000a);animation:bob 6s 1.2s ease-in-out infinite}
 .plate .badge{position:absolute;left:2%;bottom:8%;width:min(30%,124px);aspect-ratio:1;border-radius:50%;background:var(--yel);color:#2a1a10;display:grid;place-items:center;text-align:center;font:400 clamp(16px,4vw,22px)/1 "Bebas Neue",sans-serif;letter-spacing:1px;box-shadow:0 14px 30px #0006}
-.plate .badge::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px dashed #f6c92b99;animation:spin 14s linear infinite}
+.plate .badge::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #f6c92b;animation:bp 2.4s ease-out infinite}
+@keyframes bp{from{transform:scale(.92);opacity:1}to{transform:scale(1.3);opacity:0}}
 .plate .badge b{font-size:1.7em;display:block}
 .sizz{position:absolute;right:20%;bottom:30%;width:100px;height:120px;pointer-events:none}
 .sizz i{position:absolute;bottom:0;width:22px;height:60px;border-radius:50%;background:#fff;filter:blur(10px);opacity:0;animation:steam 3s infinite;left:var(--l);animation-delay:var(--s)}
@@ -223,8 +233,9 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .kb .ks b{font:400 24px "Bebas Neue",sans-serif;margin-right:4px;color:var(--yel)}
 @keyframes kin{from{opacity:0;transform:translateY(24px)}}
 .kb .ki{position:absolute;right:clamp(-40px,-2vw,0px);top:50%;width:clamp(170px,32vw,330px);translate:0 -50%;filter:drop-shadow(0 30px 30px #0006);animation:kimg 1s cubic-bezier(.2,1.1,.3,1) both}
-.kb .ki img{animation:spin 40s linear infinite}
-@keyframes kimg{from{opacity:0;transform:translateX(120px) rotate(120deg) scale(.6)}}
+.kb .ki img{position:relative;animation:floaty 6s ease-in-out infinite}
+.kb .ki::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,#ffd36a77,transparent 70%);animation:halo 5s ease-in-out infinite}
+@keyframes kimg{from{opacity:0;transform:translateY(50px) scale(.7);filter:blur(10px)}}
 .fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px}
 .fx button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fx select{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Outfit,sans-serif;padding:0 14px}
@@ -240,7 +251,11 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .ms{margin-bottom:50px}
 .msh{display:flex;align-items:center;gap:16px;margin-bottom:18px}
 .msh i{width:80px;height:80px;flex:none;border-radius:50%;background:var(--bg2);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
-.msh i img{width:86%;height:86%;object-fit:contain;animation:spin 30s linear infinite}
+.msh i{position:relative;overflow:hidden}
+.msh i img{width:86%;height:86%;object-fit:contain;transition:transform .5s}
+.msh i::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(90deg,transparent,#ffffffaa,transparent);animation:sheen 4.5s ease-in-out infinite}
+.ms:nth-child(3n+2) .msh i::after{animation-delay:1.5s}.ms:nth-child(3n) .msh i::after{animation-delay:3s}
+.ms:hover .msh i img{transform:scale(1.1)}
 .msh h3{font-size:clamp(24px,3vw,32px)}
 .msh .g{display:block;font:600 19px/1.3 "Hind Vadodara",sans-serif;color:var(--red);margin-top:4px}
 .msh .ln{flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
@@ -586,7 +601,7 @@ function fly(el,f){
   Object.assign(im.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:'56px',height:'56px',objectFit:'contain',zIndex:95,pointerEvents:'none'});
   document.body.appendChild(im);
   const dx=t.left-a.left,dy=t.top-a.top;
-  im.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(1.3) rotate(180deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(360deg)`,opacity:.4}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>im.remove();
+  im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(1.25)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:.4}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>im.remove();
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(b)change(b.closest('.it').dataset.n,1,b);if(e.target.id==='clr'){F.clear();document.querySelectorAll('#fx [data-f]').forEach(x=>x.setAttribute('aria-pressed',false));$('#q').value='';syncTabs();render()}});
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)change(b.closest('li').dataset.n,+b.dataset.d)});
