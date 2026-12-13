@@ -2,7 +2,9 @@
 
 Animated one-page website for **Tulsi Restaurant**, Golden City Rd, behind IT Park, Mota Varachha, Surat, Gujarat 394105.
 
-- Full menu (213 dishes) with English and Gujarati names, filters, search and a "My plate" bill estimator
+- Built phone-first: bottom bar to call, open the menu or get directions; header hides while scrolling
+- Full menu (213 dishes) as picture cards with English and Gujarati names, filters and a "My plate" bill estimator
+- Typo-tolerant search in English or Gujarati (e.g. "panner tika", "dhosa", "ઢોસા")
 - Opening hours with a live open/closed status (IST)
 - Pure static site: `index.html`, `logo.webp`, `favicon.png` and `food/` images, with no build step
 
