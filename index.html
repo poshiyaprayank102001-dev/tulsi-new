@@ -260,7 +260,7 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .msh .g{display:block;font:600 19px/1.3 "Hind Vadodara",sans-serif;color:var(--red);margin-top:4px}
 .msh .ln{flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
 .msh .ct{font:400 22px "Bebas Neue",sans-serif;color:var(--mute);white-space:nowrap}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;grid-auto-flow:row dense}
 .dc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 0;display:flex;flex-direction:column;animation:cin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transition:transform .35s,box-shadow .35s,border-color .35s}
 .dc::before{content:"";position:absolute;right:-56px;bottom:-56px;width:160px;height:160px;border-radius:50%;background:var(--bg2);transition:transform .6s,background .4s}
 .dc:hover{transform:translateY(-6px);box-shadow:0 26px 40px -22px #c62a1f99;border-color:#c62a1f66}
@@ -272,15 +272,20 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .dc .bt{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding-top:8px;position:relative}
 .dc .pr{font:400 36px/1 "Bebas Neue",sans-serif;padding-bottom:14px}
 .dc .pr small{font-size:22px;color:var(--red);margin-right:2px}
-.dc .pic{width:104px;height:104px;object-fit:contain;margin:0 -20px -18px 0;filter:drop-shadow(0 10px 12px #0003);transform:rotate(var(--r,0deg));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.dc:hover .pic{transform:rotate(calc(var(--r,0deg) - 40deg)) scale(1.15)}
+.dc .pic{position:absolute;left:-3%;top:50%;width:46%;max-height:92%;object-fit:contain;translate:0 -50%;filter:drop-shadow(0 14px 16px #0004);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dc:hover .pic{transform:scale(1.08)}
+.dc.ph{grid-column:span 2;min-height:200px;padding-left:calc(44% + 10px);background:linear-gradient(110deg,var(--bg2) 0,var(--bg2) 38%,var(--card) 70%)}
+.dc.ph::before{display:none}
+.dc.ph .en{font-size:20px}.dc.ph .gu{font-size:19px}.dc.ph .pr{font-size:40px}
+.dc:not(.ph):not(.sp)::after{content:"";position:absolute;right:14px;bottom:14px;width:34px;height:34px;opacity:.5;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235ba53b' d='M20 4C9 4 4 9 4 16c0 1.3.2 2.6.6 3.6C6 13 10 9 15 7c-4 3-7 7-8.6 12.4C8 20 9.5 20 11 20c6 0 9-5 9-16z'/%3E%3C/svg%3E")}
+.msh i.nf{background:#c62a1f14}.msh i.nf svg{width:44%;height:44%}
 .dc .add{position:absolute;right:12px;top:12px;z-index:2}
 .dc.sp{grid-column:span 2;background:linear-gradient(135deg,#3a1f17,#1a110e 70%);color:#f8eee8;border-color:#4a2d24;padding:22px 22px 0}
 .dc.sp::before{background:#c62a1f55;width:260px;height:260px;right:-80px;bottom:-90px}
 .dc.sp .en{font:400 clamp(20px,2.4vw,26px)/1.15 "Archivo Black",sans-serif;max-width:70%}
 .dc.sp .gu{color:var(--yel);font-size:21px}
 .dc.sp .pr{color:var(--yel);font-size:46px}.dc.sp .pr small{color:#fff}
-.dc.sp .pic{width:170px;height:170px;margin:-40px -18px -26px 0}
+.dc.sp::after{content:"";position:absolute;right:18px;bottom:16px;width:70px;height:70px;opacity:.35;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f6c92b' d='M20 4C9 4 4 9 4 16c0 1.3.2 2.6.6 3.6C6 13 10 9 15 7c-4 3-7 7-8.6 12.4C8 20 9.5 20 11 20c6 0 9-5 9-16z'/%3E%3C/svg%3E")}
 .dc.sp .add{background:#ffffff14;border-color:#ffffff40;color:#fff}.dc.sp .add.on{background:var(--yel);color:#2a1a10;border-color:var(--yel)}
 .rib{font-size:12px;font-weight:700;background:var(--yel);color:#2a1a10;border-radius:99px;padding:3px 10px}
 .veg{width:14px;height:14px;flex:none;border:1.5px solid #2e8b2e;border-radius:3px;display:grid;place-items:center;background:#fff}.veg::after{content:"";width:6px;height:6px;border-radius:50%;background:#2e8b2e}
@@ -295,7 +300,7 @@ mark{background:#f6c92b77;color:inherit;border-radius:3px}
 .empty{text-align:center;color:var(--mute);padding:50px 0}
 .empty button{margin-top:12px;background:var(--red);color:#fff}
 .note{color:var(--mute);font-size:14px;margin-top:6px}
-@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dc{padding:12px 12px 0;border-radius:18px}.dc .tg{padding-right:40px}.dc .add{width:36px;height:36px;right:8px;top:8px}.dc .en{font-size:15px}.dc .gu{font-size:16px}.dc .pr{font-size:28px;padding-bottom:10px}.dc .pr small{font-size:18px}.dc .pic{width:78px;height:78px;margin:0 -16px -14px 0}.dc::before{width:120px;height:120px;right:-44px;bottom:-44px}.msh i{width:60px;height:60px}.msh .ln{display:none}.dc.sp .en{max-width:100%}.dc.sp .pic{width:120px;height:120px;margin-top:-20px}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dc{padding:12px 12px 0;border-radius:18px}.dc .tg{padding-right:40px}.dc .add{width:36px;height:36px;right:8px;top:8px}.dc .en{font-size:15px}.dc .gu{font-size:16px}.dc .pr{font-size:28px;padding-bottom:10px}.dc .pr small{font-size:18px}.dc .pic{width:44%}.dc.ph{min-height:165px;padding-left:calc(44% + 6px)}.dc.ph .en{font-size:17px}.dc.ph .gu{font-size:17px}.dc.ph .pr{font-size:32px}.dc:not(.ph):not(.sp)::after{width:26px;height:26px;right:10px;bottom:10px}.dc::before{width:120px;height:120px;right:-44px;bottom:-44px}.msh i{width:60px;height:60px}.msh .ln{display:none}.dc.sp .en{max-width:100%}.dc.sp .pic{width:120px;height:120px;margin-top:-20px}}
 #tray{position:fixed;left:50%;bottom:16px;width:min(560px,calc(100% - 24px));translate:-50% 140%;z-index:45;background:var(--night);color:#f8eee8;border-radius:24px;box-shadow:0 20px 50px #0007;transition:translate .5s cubic-bezier(.2,1.2,.3,1)}
 #tray.show{translate:-50% 0}
 #tray .tb{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 10px 8px 18px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
@@ -526,12 +531,15 @@ $('#stats').innerHTML=ST.map(([v,s,l])=>`<div class="rv"><b data-v="${v}" data-s
 
 // menu render
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const IMG={"Chinese Soup":"f5","Chinese Starters":"f9","Paneer Starters":"f11","Noodles":"f5","Chinese Rice":"f5","Sizzlers":"f11","Tandoori Roast":"f15","Cheese Sabji":"f19","Kaju Sabji":"f19","Veg Sabji":"f23","Paneer Sabji":"f19","Tandoori Roti":"f29","Rice & Dal":"f35","Paper Dosa":"f39","Mysore":"f39","Masala & Fancy Dosa":"f39","Pav Bhaji":"f47","Pav":"f47","Salad & Sides":"f23","Extra":"f31"};
-const ALT={"Chinese Starters":["f9","f11","f5"],"Paneer Starters":["f11","f9"],"Cheese Sabji":["f19","f23"],"Kaju Sabji":["f19","f23"],"Veg Sabji":["f23","f19"],"Paneer Sabji":["f19","f23"],"Tandoori Roti":["f29","f31"],"Rice & Dal":["f35","f5"],"Tandoori Roast":["f15","f11"],"Sizzlers":["f11","f9"],"Salad & Sides":["logo"],"Extra":["logo"]};
-M.forEach(s=>s.items.forEach((i,k)=>{i.s=s.s;i.g=s.g;const A=ALT[s.s]||[IMG[s.s]];i.f=A[k%A.length];i.r=(k*67%80)-40}));
+const src=f=>f==='logo'?'logo.webp':'food/'+f+'.webp';
+// a photo only where it really shows that dish
+const PH={"Veg Fried Rice":"f5","Chilli Paneer Sizzler":"f9","Paneer Shashlik Sizzler":"f11","Hara Bhara Kabab":"f15","Cheese Hara Bhara Kabab":"f15","Kaju Curry":"f19","Kaju Masala":"f19","Mix Veg Masala":"f23","Plain Naan":"f29","Butter Naan":"f29","Garlic Naan":"f31","Jeera Rice":"f35","Masala Dosa":"f39","Paper":"f39","Pav Bhaji":"f47"};
+// section badge photo only where the photo fits the whole section
+const IMG={"Chinese Rice":"f5","Sizzlers":"f11","Tandoori Roast":"f15","Kaju Sabji":"f19","Veg Sabji":"f23","Tandoori Roti":"f29","Rice & Dal":"f35","Paper Dosa":"f39","Masala & Fancy Dosa":"f39","Pav Bhaji":"f47"};
+M.forEach(s=>s.items.forEach(i=>{i.s=s.s;i.g=s.g;i.f=PH[i.n]||''}));
 const SG={"Chinese Soup":"ચાઈનીઝ સુપ","Chinese Starters":"ચાઈનીઝ સ્ટાર્ટર્સ","Paneer Starters":"પનીર સ્ટાર્ટર્સ","Noodles":"નૂડલ્સ","Chinese Rice":"ચાઈનીઝ રાઈસ","Sizzlers":"સિઝલર્સ","Tandoori Roast":"તંદૂરી રોસ્ટ","Cheese Sabji":"ચીઝ સબ્જી","Kaju Sabji":"કાજુ સબ્જી","Veg Sabji":"વેજ સબ્જી","Paneer Sabji":"પનીર સબ્જી","Tandoori Roti":"તંદૂરી રોટી","Rice & Dal":"રાઈસ અને દાળ","Paper Dosa":"પેપર ઢોસા","Mysore":"મૈસુર ઢોસા","Masala & Fancy Dosa":"મસાલા અને ફેન્સી ઢોસા","Pav Bhaji":"પાવભાજી","Pav":"પાવ","Salad & Sides":"સલાડ અને સાઈડ્સ","Extra":"એક્સ્ટ્રા"};
 const KG={Punjabi:"પંજાબી",Tandoor:"તંદૂર",Chinese:"ચાઈનીઝ",Dosa:"ઢોસા","Pav Bhaji":"પાવભાજી",Sizzlers:"સિઝલર્સ",Sides:"સાઈડ્સ",All:"આખું મેનુ"};
-const KD={All:["Everything we cook","Over 250 vegetarian dishes from six kitchens, all on one menu.","f19"],Sides:["Sides & extras","Salads, raita, papad, buttermilk and cold drinks to round off the meal.","f31"]};
+const KD={All:["Everything we cook","Over 250 vegetarian dishes from six kitchens, all on one menu.","f19"],Sides:["Sides & extras","Salads, raita, papad, buttermilk and cold drinks to round off the meal.","logo"]};
 K.forEach(([g,t,d,f])=>KD[g]=[t,d,f]);
 const groups=["Punjabi","Tandoor","Chinese","Dosa","Pav Bhaji","Sizzlers","Sides","All"];
 const isHot=n=>/chilli|schezwan|angara|mirchi|jwala|tufani|kolhapuri|hot & sour|65/i.test(n),isCh=n=>/cheese/i.test(n),isSw=n=>/\(sweet\)/i.test(n),isSp=n=>/tulsi|special/i.test(n);
@@ -540,7 +548,7 @@ let cur="Punjabi",F=new Set(),plate={};
 try{plate=JSON.parse(localStorage.getItem('tulsiPlate')||'{}')||{}}catch(e){}
 const byName=Object.fromEntries(all.map(i=>[i.n,i]));
 for(const k in plate)if(!byName[k])delete plate[k];
-$('#tabs').innerHTML=groups.map(g=>`<button data-g="${g}" aria-pressed="${g===cur}"><img src="${g==='All'?'logo.webp':'food/'+KD[g][2]+'.webp'}" alt=""><span>${g}<small lang="gu">${KG[g]}</small></span></button>`).join('');
+$('#tabs').innerHTML=groups.map(g=>`<button data-g="${g}" aria-pressed="${g===cur}"><img src="${g==='All'?'logo.webp':src(KD[g][2])}" alt=""><span>${g}<small lang="gu">${KG[g]}</small></span></button>`).join('');
 // search: typo-tolerant, English + Gujarati, any word order
 const AL={panner:'paneer',paner:'paneer',pneer:'paneer',panir:'paneer',pnr:'paneer',dhosa:'dosa',dosha:'dosa',dhosha:'dosa',dose:'dosa',chilly:'chilli',chili:'chilli',chille:'chilli',mashroom:'mushroom',mushrum:'mushroom',musroom:'mushroom',sezwan:'schezwan',schzewan:'schezwan',szechuan:'schezwan',shezwan:'schezwan',schezuan:'schezwan',schezwaan:'schezwan',manchuriyan:'manchurian',manchuri:'manchurian',tika:'tikka',tikkaa:'tikka',nan:'naan',nann:'naan',kulche:'kulcha',parotha:'paratha',parantha:'paratha',paratha:'paratha',rotli:'roti',biriyani:'biryani',briyani:'biryani',biryani:'biryani',pulao:'pulav',pulaw:'pulav',alu:'aloo',matar:'mutter',mattar:'mutter',kaaju:'kaju',cashew:'kaju',bhaaji:'bhaji',pao:'pav',paav:'pav',pau:'pav',sizler:'sizzler',sizzlers:'sizzler',noodle:'noodles',nudals:'noodles',noodels:'noodles',sabzi:'sabji',sabjee:'sabji',subji:'sabji',lassun:'garlic',lasan:'garlic',chas:'buttermilk',chaas:'buttermilk',chhas:'buttermilk',soupe:'soup',sup:'soup',kabab:'kabab',kebab:'kabab',dal:'dal',daal:'dal',dhal:'dal',jira:'jeera',zeera:'jeera'};
 const nrm=t=>t.toLowerCase().replace(/[^a-z0-9઀-૿]+/g,' ').trim();
@@ -555,14 +563,14 @@ let lastKb='';
 function banner(g){
   if(g===lastKb)return;lastKb=g;
   const [t,d,f]=KD[g],its=g==='All'?all:all.filter(i=>i.g===g),ps=its.map(i=>i.p).filter(p=>p>=20);
-  $('#kb').innerHTML=`<div class="kb"><span class="wm">${esc(t)}</span><h3>${esc(t)}<span class="kg" lang="gu">${KG[g]}</span></h3><p>${esc(d)}</p><div class="ks"><span><b>${its.length}</b>dishes</span><span><b>₹${Math.min(...ps)}–${Math.max(...ps)}</b>price range</span><span><b>${its.filter(i=>isSp(i.n)).length}</b>specials</span></div><div class="ki"><img src="food/${f}.webp" alt=""></div></div>`;
+  $('#kb').innerHTML=`<div class="kb"><span class="wm">${esc(t)}</span><h3>${esc(t)}<span class="kg" lang="gu">${KG[g]}</span></h3><p>${esc(d)}</p><div class="ks"><span><b>${its.length}</b>dishes</span><span><b>₹${Math.min(...ps)}–${Math.max(...ps)}</b>price range</span><span><b>${its.filter(i=>isSp(i.n)).length}</b>specials</span></div><div class="ki"><img src="${src(f)}" alt=""></div></div>`;
 }
 function render(){
   const raw=$('#q').value.trim(),toks=qTok(raw),q=toks.length?raw:'',so=$('#sort').value;
   $('#kb').hidden=!!q;banner(cur);
   const secs=M.filter(s=>q||cur==="All"||s.g===cur).map(s=>{let it=s.items.filter(i=>pass(i)&&(!q||hit(i,toks)));if(so)it=[...it].sort((a,b)=>so==='up'?a.p-b.p:b.p-a.p);return{...s,items:it}}).filter(s=>s.items.length);
   let dI=0;const D=()=>`--d:${Math.min(dI++,14)*.035}s`;
-  $('#grid').innerHTML=secs.length?secs.map(s=>`<div class="ms"><div class="msh"><i><img src="${IMG[s.s]?'food/'+IMG[s.s]+'.webp':'logo.webp'}" alt="" loading="lazy"></i><div><h3>${esc(s.s)}</h3><span class="g">${esc(SG[s.s]||'')}</span></div><span class="ln"></span><span class="ct">${s.items.length} ${s.items.length>1?'dishes':'dish'}</span></div><div class="cards">${s.items.map(i=>{const n=i.n.replace(' (Sweet)',''),g=(i.gu||'').replace(' (સ્વીટ)',''),c=plate[i.n]||0,sp=/tulsi/i.test(n);return`<div class="it dc${sp?' sp':''}" data-n="${esc(i.n)}" style="${D()}"><div class="tg"><span class="veg" title="Vegetarian"></span>${sp?'<span class="rib">Chef’s special</span>':''}${isHot(n)?chili:''}${isSw(i.n)?'<span class="bd sw">Sweet</span>':''}${isCh(n)&&!sp?'<span class="bd ch">Cheesy</span>':''}</div><div class="en">${hl(n,toks)}</div><div class="gu" lang="gu">${hl(g,toks)}</div><div class="bt"><span class="pr"><small>₹</small>${i.p}</span><img class="pic" src="${i.f==='logo'?'logo.webp':'food/'+(i.f||'f19')+'.webp'}" style="--r:${i.r}deg" alt="" loading="lazy"></div><button class="add${c?' on':''}" aria-label="Add ${esc(n)} to my plate">${c||'+'}</button></div>`}).join('')}</div></div>`).join(''):`<div class="empty"><p>No dishes found${q?` for “${esc(q)}”`:''}${F.size?' with these filters':''}. Try a shorter word, like “paneer” or “ઢોસા”.</p><button class="btn" id="clr">Show all dishes</button></div>`;
+  $('#grid').innerHTML=secs.length?secs.map(s=>`<div class="ms"><div class="msh"><i class="${IMG[s.s]?'':'nf'}">${IMG[s.s]?`<img src="${src(IMG[s.s])}" alt="" loading="lazy">`:leafI}</i><div><h3>${esc(s.s)}</h3><span class="g">${esc(SG[s.s]||'')}</span></div><span class="ln"></span><span class="ct">${s.items.length} ${s.items.length>1?'dishes':'dish'}</span></div><div class="cards">${s.items.map(i=>{const n=i.n.replace(' (Sweet)',''),g=(i.gu||'').replace(' (સ્વીટ)',''),c=plate[i.n]||0,sp=/tulsi/i.test(n);return`<div class="it dc${sp?' sp':''}${i.f?' ph':''}" data-n="${esc(i.n)}" style="${D()}"><div class="tg"><span class="veg" title="Vegetarian"></span>${sp?'<span class="rib">Chef’s special</span>':''}${isHot(n)?chili:''}${isSw(i.n)?'<span class="bd sw">Sweet</span>':''}${isCh(n)&&!sp?'<span class="bd ch">Cheesy</span>':''}</div><div class="en">${hl(n,toks)}</div><div class="gu" lang="gu">${hl(g,toks)}</div>${i.f?`<img class="pic" src="${src(i.f)}" alt="${esc(n)}" loading="lazy">`:''}<div class="bt"><span class="pr"><small>₹</small>${i.p}</span></div><button class="add${c?' on':''}" aria-label="Add ${esc(n)} to my plate">${c||'+'}</button></div>`}).join('')}</div></div>`).join(''):`<div class="empty"><p>No dishes found${q?` for “${esc(q)}”`:''}${F.size?' with these filters':''}. Try a shorter word, like “paneer” or “ઢોસા”.</p><button class="btn" id="clr">Show all dishes</button></div>`;
   const n=secs.reduce((a,s)=>a+s.items.length,0),qr=$('#qr');
   qr.hidden=!q;if(q)qr.innerHTML=`<b>${n}</b> ${n===1?'dish':'dishes'} found for “${esc(raw)}”${F.size?' (filters on)':''}`;
 }
@@ -597,7 +605,7 @@ function change(name,d,from){
 }
 function fly(el,f){
   const a=el.getBoundingClientRect(),t=$('#tc').getBoundingClientRect(),im=document.createElement('img');
-  im.src=f==='logo'?'logo.webp':'food/'+(f||'f19')+'.webp';im.alt='';
+  im.src=f?src(f):'logo.webp';im.alt='';
   Object.assign(im.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:'56px',height:'56px',objectFit:'contain',zIndex:95,pointerEvents:'none'});
   document.body.appendChild(im);
   const dx=t.left-a.left,dy=t.top-a.top;
